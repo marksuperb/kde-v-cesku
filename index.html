@@ -794,8 +794,6 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .leaflet-container{font:inherit;font-size:13px}
 .leaflet-control-attribution{font-size:11px}
 .leaflet-tooltip{font-weight:600;font-size:14px;color:var(--ink)}
-#recolor{position:absolute;width:0;height:0}.det{filter:url(#rc)}
-.rel{mix-blend-mode:multiply;filter:contrast(1.8)}
 #hints{position:absolute;inset:0;z-index:8;background:#10150fb0;display:flex;align-items:flex-end;justify-content:center}
 #hints>div{background:var(--y);color:var(--ink);width:100%;max-width:560px;max-height:100%;overflow:auto;padding:14px;border-radius:12px 12px 0 0}
 #hints h2{margin:0;font-size:26px;line-height:1.1;font-weight:800}
@@ -810,7 +808,6 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
-<svg id="recolor" aria-hidden="true"><filter id="rc" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="table" tableValues="0.45 0.45 0.45 0.45 0.45 0.45 0.45 0.45 0.45 0.45 0.45 0.45 0.45 0.45 0.45 0.45 0.45 0.72 0.88 0.965 1"/><feFuncG type="table" tableValues="0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.7 0.82 0.89 0.945 1"/><feFuncB type="table" tableValues="0.87 0.87 0.87 0.87 0.87 0.87 0.87 0.87 0.87 0.87 0.87 0.87 0.87 0.87 0.87 0.87 0.87 0.84 0.79 0.885 1"/></feComponentTransfer></filter></svg>
 <script id="klic" type="application/json">""</script>
 <section id="gate" class="scr"><div class="in"><h1>Kde v Česku?</h1>
  <p id="gwait">Načítám…</p>
@@ -1038,7 +1035,7 @@ function kandidati(g){const C=[],w=(t,f)=>{g.font=f;return g.measureText(t).widt
     C.push({t:r[0],la:l[i][0],lo:l[i][1],f,w:W,h:14,a,k:1,c:'#1d6fa8',min:(r[1]===3?8:r[1]===2?7:6.5)+(nth?nth>2?1.5:1:0)});nth++}}}
  for(const t of T)if(t[3]<450)mesto(t,t[3]>=200?1:0,prah(t[3]));
  return C}
-function popisky(z){if(!plan)novyPlan();const S=plan;S.cand??=kandidati(S.ctx);
+function popisky(z){if(!plan)novyPlan();const S=plan;if(!S.cand)for(const c of S.cand=kandidati(S.ctx))[c.wx,c.wy]=w8(c.la,c.lo);
  while(S.z<=Math.min(z,13)){const k=S.z,grid=new Map(),C=64;
   const cells=b=>{const o=[];for(let x=Math.floor(b[0]/C);x<=Math.floor(b[2]/C);x++)for(let y=Math.floor(b[1]/C);y<=Math.floor(b[3]/C);y++)o.push(x+'_'+y);return o};
   const put=b=>cells(b).forEach(c=>(grid.get(c)||grid.set(c,[]).get(c)).push(b));
@@ -1051,48 +1048,76 @@ function popisky(z){if(!plan)novyPlan();const S=plan;S.cand??=kandidati(S.ctx);
    for(const d of o.at||[[0,0]]){const b=box(o,p,d);if(free(b)){o.dx=d[0];o.dy=d[1];o.z=k;S.out.push(o);put(b);if(o.r)put(dot(o,p));return false}}return true});
   S.z+=.5}
  return S.out}
+/* Kresba mapy. Tvary se převedou jednou do Path2D v souřadnicích přiblížení 8 a při pohybu se
+   jen zvětšují maticí, takže je levné kreslit každý snímek. Podrobný podklad je jediný pro všechna
+   přiblížení, barví se při načtení dlaždice a plynule se prolíná s vlastními řekami a silnicemi. */
+const O8=L.CRS.EPSG3857.latLngToPoint(L.latLng(49.8,15.5),8),w8=(la,lo)=>{const p=L.CRS.EPSG3857.latLngToPoint(L.latLng(la,lo),8);return[p.x-O8.x,p.y-O8.y]};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),prolnuti=z=>clamp((z-9.7)/1.1,0,1);
+let TV=null;const oblTv=new Map();
+function tvary(){if(TV)return TV;
+ const add=(P,l,close)=>{l.forEach((p,i)=>{const[x,y]=w8(p[0],p[1]);i?P.lineTo(x,y):P.moveTo(x,y)});if(close)P.closePath()};
+ const soft=(P,l)=>{const t=l.map(p=>w8(p[0],p[1])),e=t[t.length-1];P.moveTo(...t[0]);for(let i=1;i<t.length-1;i++)P.quadraticCurveTo(t[i][0],t[i][1],(t[i][0]+t[i+1][0])/2,(t[i][1]+t[i+1][1])/2);P.lineTo(...e)};
+ const mk=(ls,c)=>{const P=new Path2D();ls.forEach(l=>add(P,l,c));return P},yx=r=>r.map(([x,y])=>[y,x]);
+ const rek={1:new Path2D(),2:new Path2D(),3:new Path2D()};for(const r of M.R)r[2].forEach(l=>r[3]?soft(rek[r[1]],l):add(rek[r[1]],l));
+ const cz=mk(M.CZ,1),ven=new Path2D(cz);ven.rect(-6000,-6000,12000,12000);
+ return TV={cz,ven,rek,vody:mk(M.W,1),sil:{1:mk(M.D.filter(d=>d[0]===1).flatMap(d=>d[1])),2:mk(M.D.filter(d=>d[0]===2).flatMap(d=>d[1]))},
+  kraje:mk(polys.flatMap(p=>p.map(r=>yx(r[0]))),1),okresy:mk(okP.flatMap(p=>p.map(r=>yx(r[0]))),1)}}
+function tvarObl(reg){let o=oblTv.get(reg);if(!o){const a=new Path2D();for(const p of pl(reg))p[0].forEach(([x,y],i)=>{const t=w8(y,x);i?a.lineTo(...t):a.moveTo(...t)}),a.closePath();const ven=new Path2D(a);ven.rect(-6000,-6000,12000,12000);oblTv.set(reg,o={a,ven})}return o}
+function chystej(){const dal=()=>{if(plan&&plan.z<=12){popisky(plan.z);(window.requestIdleCallback||(f=>setTimeout(f,60)))(dal)}};setTimeout(dal,300)}
 const Podklad=L.Renderer.extend({
- options:{padding:.5,pane:'podklad'},
+ options:{padding:.3,pane:'podklad'},
+ getEvents(){const e=L.Renderer.prototype.getEvents.call(this);e.move=this._onPosun;return e},
  _initContainer(){this._container=document.createElement('canvas');this._container.style.pointerEvents='none';this._ctx=this._container.getContext('2d')},
- _destroyContainer(){this._container.remove();delete this._container},
+ _destroyContainer(){cancelAnimationFrame(this._raf);this._container.remove();delete this._container},
  _updatePaths(){},
- // při přibližování prsty se mapa překresluje průběžně, písmo tak nemění velikost
- _onZoom(){cancelAnimationFrame(this._raf);this._raf=requestAnimationFrame(()=>this._map&&this._update())},
- _update(){const map=this._map;if(!map||map._animatingZoom&&this._bounds)return;cancelAnimationFrame(this._raf);L.Renderer.prototype._update.call(this);
-  const b=this._bounds,sz=b.getSize(),c=this._container,q=Math.min(2,devicePixelRatio||1),g=this._ctx;
-  L.DomUtil.setPosition(c,b.min);c.width=sz.x*q;c.height=sz.y*q;c.style.width=sz.x+'px';c.style.height=sz.y+'px';
-  g.setTransform(q,0,0,q,-b.min.x*q,-b.min.y*q);this._draw(g,b);this.fire('update')},
- _draw(g,b){const map=this._map,z=map.getZoom(),deep=Math.round(z)>=11&&map._detail;
-  const P=(la,lo)=>map.latLngToLayerPoint([la,lo]);
-  const path=(ls,close)=>{g.beginPath();for(const l of ls){l.forEach((p,i)=>{const t=P(p[0],p[1]);i?g.lineTo(t.x,t.y):g.moveTo(t.x,t.y)});if(close)g.closePath()}};
-  const soft=l=>{const t=l.map(p=>P(p[0],p[1]));g.beginPath();g.moveTo(t[0].x,t[0].y);for(let i=1;i<t.length-1;i++)g.quadraticCurveTo(t[i].x,t[i].y,(t[i].x+t[i+1].x)/2,(t[i].y+t[i+1].y)/2);const e=t[t.length-1];g.lineTo(e.x,e.y)};
-  g.lineJoin=g.lineCap='round';
-  if(!deep){
-   path(M.CZ,1);g.rect(b.min.x,b.min.y,b.max.x-b.min.x,b.max.y-b.min.y);g.fillStyle='rgba(203,211,200,.72)';g.fill('evenodd');
-   const w=Math.max(.8,(z-5)*.55);
-   g.strokeStyle='#5aa3d6';for(const r of M.R){if(r[1]===3&&z<7.4)continue;g.lineWidth=w*[0,1.5,1,.65][r[1]];if(r[3])r[2].forEach(l=>{soft(l);g.stroke()});else{path(r[2]);g.stroke()}}
-   path(M.W,1);g.fillStyle='#5aa3d6';g.fill();
-   for(const k of[2,1]){if(k===2&&z<7.4)continue;const ls=M.D.filter(d=>d[0]===k).flatMap(d=>d[1]);path(ls);if(k===1){g.strokeStyle='#c8742a';g.lineWidth=w*.95+1.2;g.stroke();g.strokeStyle='#ffc56b';g.lineWidth=w*.95}else{g.strokeStyle='#d8b98a';g.lineWidth=w*.6}g.stroke()}}
-  if(map._okr||z>=8){g.beginPath();for(const P_ of okP)for(const r of P_)r[0].forEach(([x,y],i)=>{const t=P(y,x);i?g.lineTo(t.x,t.y):g.moveTo(t.x,t.y)});g.strokeStyle=map._okr?'rgba(23,35,29,.62)':'rgba(23,35,29,.25)';g.lineWidth=map._okr?1.5:1;g.stroke()}
-  path(polys.flatMap(p=>p.map(r=>r[0].map(([x,y])=>[y,x]))),1);g.strokeStyle=map._okr?'rgba(23,35,29,.9)':'rgba(23,35,29,.42)';g.lineWidth=map._okr?2.6:1;g.setLineDash(map._okr?[]:[5,4]);g.stroke();g.setLineDash([]);
-  path(M.CZ,1);g.strokeStyle='#17231d';g.lineWidth=1.8;g.stroke();
-  if(map._reg>=0){const a=pl(map._reg).map(p=>p[0].map(([x,y])=>[y,x]));path(a,1);g.rect(b.min.x,b.min.y,b.max.x-b.min.x,b.max.y-b.min.y);g.fillStyle=deep?'rgba(40,52,46,.22)':'rgba(40,52,46,.42)';g.fill('evenodd');
-   path(a,1);g.strokeStyle='#fff';g.lineWidth=7;g.stroke();g.strokeStyle='#cf1f2b';g.lineWidth=3.6;g.stroke()}
-  // popisky: pevná místa z rozvrhu, posun mapy na ně nemá vliv
-  const near=(la,lo)=>{const p=P(la,lo);return p.x>b.min.x-160&&p.x<b.max.x+160&&p.y>b.min.y-40&&p.y<b.max.y+40?p:null},V=[];
-  if(Math.round(z)<14||!map._detail)for(const o of popisky(z)){if(o.z>z+.001||deep&&o.k)continue;const p=near(o.la,o.lo);if(p)V.push([o,p])}
-  g.textBaseline='middle';g.textAlign='left';
-  const halo=(t,x,y,c)=>{g.lineWidth=3.5;g.strokeStyle='rgba(255,255,255,.88)';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)};
-  for(const[o,p]of V)if(o.r){g.beginPath();g.arc(p.x,p.y,o.r,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=1.8;g.strokeStyle='#17231d';g.stroke()}
-  for(let i=V.length;i--;){const[o,p]=V[i];g.font=o.f;if(o.a!=null){g.save();g.translate(p.x,p.y);g.rotate(o.a);halo(o.t,-o.w/2,-8,o.c);g.restore()}else halo(o.t,p.x+o.dx,p.y+o.dy,o.c)}}
+ _plan(){if(!this._raf)this._raf=requestAnimationFrame(()=>{this._raf=0;if(this._map)this._update()})},
+ // písmo drží velikost i během přibližování prsty
+ _onZoom(){this._plan()},
+ // delší tažení prstem nesmí odkrýt prázdný okraj
+ _onPosun(){const m=this._map,s=m.getSize(),c=m.containerPointToLayerPoint(s.divideBy(2));if(this._stred&&(Math.abs(c.x-this._stred.x)>s.x*.2||Math.abs(c.y-this._stred.y)>s.y*.2))this._plan()},
+ _update(){const map=this._map;if(!map||map._animatingZoom&&this._bounds)return;L.Renderer.prototype._update.call(this);
+  const b=this._bounds,sz=b.getSize(),c=this._container,q=Math.min(2,devicePixelRatio||1),g=this._ctx,W=Math.round(sz.x*q),H=Math.round(sz.y*q);
+  this._stred=map.containerPointToLayerPoint(map.getSize().divideBy(2));L.DomUtil.setPosition(c,b.min);
+  if(c.width!==W||c.height!==H){c.width=W;c.height=H;c.style.width=sz.x+'px';c.style.height=sz.y+'px'}else{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H)}
+  this._draw(g,b,q);this.fire('update')},
+ _draw(g,b,q){const map=this._map,z=map.getZoom(),k=2**(z-8),o=map.getPixelOrigin(),ox=O8.x*k-o.x,oy=O8.y*k-o.y,t=tvary(),f=map._detail?prolnuti(z):0;
+  if(map._pd){map._pd.style.opacity=prolnuti(z);map._pr.style.opacity=.9*(1-prolnuti(z))}
+  g.setTransform(q*k,0,0,q*k,q*(ox-b.min.x),q*(oy-b.min.y));g.lineJoin=g.lineCap='round';
+  const cara=(p,c,w)=>{g.strokeStyle=c;g.lineWidth=w/k;g.stroke(p)};
+  if(f<1){g.globalAlpha=1-f;const w=clamp((z-5)*.55,.8,3.4);
+   if(z>=7.4)cara(t.rek[3],'#5aa3d6',w*.65);cara(t.rek[2],'#5aa3d6',w);cara(t.rek[1],'#5aa3d6',w*1.5);g.fillStyle='#5aa3d6';g.fill(t.vody);
+   if(z>=7.4)cara(t.sil[2],'#dcb984',w*.6);cara(t.sil[1],'#c8742a',w*.95+1.2);cara(t.sil[1],'#ffc56b',w*.95);g.globalAlpha=1}
+  g.fillStyle='rgba(203,211,200,.72)';g.fill(t.ven,'evenodd');
+  if(map._okr||z>=8)cara(t.okresy,map._okr?'rgba(23,35,29,.62)':'rgba(23,35,29,.22)',map._okr?1.5:1);
+  cara(t.kraje,map._okr?'rgba(23,35,29,.9)':'rgba(23,35,29,.36)',map._okr?2.6:1.3);cara(t.cz,'#17231d',1.8);
+  if(map._reg>=0){const r=tvarObl(map._reg);g.fillStyle=`rgba(40,52,46,${.42-.2*prolnuti(z)})`;g.fill(r.ven,'evenodd');cara(r.a,'#fff',7);cara(r.a,'#cf1f2b',3.6)}
+  // popisky: pevná místa z rozvrhu
+  g.setTransform(q,0,0,q,-b.min.x*q,-b.min.y*q);const V=[],x0=b.min.x-160,x1=b.max.x+160,y0=b.min.y-40,y1=b.max.y+40;
+  for(const p of popisky(z)){if(p.z>z+.001||p.k&&f>=1)continue;const x=p.wx*k+ox,y=p.wy*k+oy;if(x>x0&&x<x1&&y>y0&&y<y1)V.push([p,x,y])}
+  g.textBaseline='middle';g.textAlign='left';g.lineWidth=3.5;
+  const halo=(s,x,y,c)=>{g.strokeStyle='rgba(255,255,255,.88)';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)};
+  g.beginPath();g.fillStyle='#fff';g.strokeStyle='#17231d';g.lineWidth=1.8;for(const[p,x,y]of V)if(p.r){g.moveTo(x+p.r,y);g.arc(x,y,p.r,0,7)}g.fill();g.stroke();g.lineWidth=3.5;
+  let F0='';for(let i=V.length;i--;){const[p,x,y]=V[i];if(p.f!==F0)g.font=F0=p.f;if(p.k)g.globalAlpha=1-f;if(p.a!=null){g.save();g.translate(x,y);g.rotate(p.a);halo(p.t,-p.w/2,-8,p.c);g.restore()}else halo(p.t,x+p.dx,y+p.dy,p.c);if(p.k)g.globalAlpha=1}}
 });
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
-function base(m){m.createPane('podklad').style.zIndex=250;const p=m._pod=new Podklad();p.addTo(m);document.fonts?.ready.then(()=>{novyPlan();p._update()});
- m.on('resize',()=>p._update());
- L.tileLayer(ESRI+'Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',{maxZoom:10,className:'rel',opacity:.8}).addTo(m);
- const ok=()=>{if(!m._detail){m._detail=true;p._update()}};
- L.tileLayer(ESRI+'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{minZoom:11,maxZoom:13,className:'det'}).on('tileload',ok).addTo(m);
- L.tileLayer(ESRI+'World_Street_Map/MapServer/tile/{z}/{y}/{x}',{minZoom:14,maxZoom:18}).on('tileload',ok).addTo(m);
+// dlaždice obarvená jednou při načtení; bez povolení čtení obrázku zůstane původní šedá
+const Barvy=L.TileLayer.extend({createTile(co,done){const c=document.createElement('canvas');c.width=c.height=256;const u=this.getTileUrl(co),im=new Image(),barva=this.options.barva;
+ const hot=()=>{const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);if(im.crossOrigin){const d=g.getImageData(0,0,256,256);barva(d.data,co.z);g.putImageData(d,0,0)}done(null,c)};
+ im.crossOrigin='anonymous';im.onload=hot;im.onerror=()=>{if(!im.crossOrigin){done(Error('tile'),c);return}im.removeAttribute('crossorigin');im.src=u};im.src=u;return c}});
+// voda je v podkladu o stupeň tmavší než zástavba; u ulic se podle nádechu odliší od písma
+const barvaMapy=(d,z)=>{for(let i=0;i<d.length;i+=4){const v=d[i+1],m=d[i+2]-v;let r,g,b;
+ if(v>(z<15?120:190)&&v<222&&(z<15||m>=2)){const a=clamp((224-v)/14,0,1);r=244-a*140;g=240-a*70;b=226-a*8}
+ else if(v>=242){const a=(v-242)/13;r=244-a*22;g=240-a*56;b=226-a*92}
+ else if(v>=236){r=244;g=240;b=226}
+ else if(v>=205){const a=(236-v)/31;r=244-a*36;g=240-a*40;b=226-a*44}
+ else{const a=clamp((205-v)/90,0,1);r=208-a*170;g=200-a*150;b=182-a*140}
+ d[i]=r;d[i+1]=g;d[i+2]=b}};
+const barvaRel=d=>{for(let i=0;i<d.length;i+=4){const a=clamp((247-d[i+1])*1.7,0,120);d[i]=70;d[i+1]=60;d[i+2]=30;d[i+3]=a}};
+function base(m){m.createPane('podklad').style.zIndex=250;m._pr=m.createPane('relief');m._pd=m.createPane('detail');m._pr.style.zIndex=210;m._pd.style.zIndex=220;for(const p of[m._pr,m._pd])p.style.pointerEvents='none';
+ const p=m._pod=new Podklad();p.addTo(m);document.fonts?.ready.then(()=>{novyPlan();p._update();chystej()});m.on('resize',()=>p._plan());
+ const T={updateWhenZooming:false,keepBuffer:3};
+ new Barvy(ESRI+'Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}',{...T,maxZoom:10,pane:'relief',barva:barvaRel}).addTo(m);
+ new Barvy(ESRI+'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{...T,minZoom:10,maxNativeZoom:16,maxZoom:18,pane:'detail',barva:barvaMapy}).on('tileload',()=>{if(!m._detail){m._detail=true;p._plan()}}).addTo(m);
  m.attributionControl.addAttribution('Natural Earth, GeoNames, © Esri, HERE, Garmin, © OpenStreetMap')}
 const mk=id=>{const m=L.map(id,{zoomControl:false,maxBounds:[[47.4,10],[52.2,21]],minZoom:5,maxZoom:18,zoomSnap:0,wheelPxPerZoomLevel:90});m.attributionControl.setPrefix('');setTimeout(()=>base(m));return m};
 const pin=(c)=>L.divIcon({className:'pin',html:`<b style="--c:${c}"></b>`,iconSize:null});
