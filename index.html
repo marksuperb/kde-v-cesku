@@ -667,7 +667,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 </style>
 <style>
-:root{color-scheme:light;--y:#f7c61f;--r:#cf1f2b;--b:#1560b0;--g:#1b8148;--ink:#17231d;--p:#fff}
+:root{--ui:1;--ml:1;color-scheme:light;--y:#f7c61f;--r:#cf1f2b;--b:#1560b0;--g:#1b8148;--ink:#17231d;--p:#fff}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{font:500 17px/1.4 "Barlow Semi Condensed","Roboto Condensed",system-ui,sans-serif;color:var(--ink);background:var(--y);overflow:hidden}
@@ -749,7 +749,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .rz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;margin:8px 0;font-size:16px;line-height:1.35}
 .rz>:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}.rz .neg{color:#a3121d;font-weight:600}.rz b{border-top:2px solid var(--ink);padding-top:3px;margin-top:3px}
 .rz>:nth-child(odd){text-align:left!important}#hl button b{flex:none}.go:disabled{opacity:1;background:#87918b;color:#fff}
-.kml span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:var(--c);color:#fff;font-weight:600;font-size:13px;line-height:1;padding:4px 7px;border-radius:5px;border:1.5px solid #fff}
+.kml span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:var(--c);color:#fff;font-weight:600;font-size:calc(13px*var(--ml));line-height:1;padding:4px 7px;border-radius:5px;border:1.5px solid #fff}
 .seg input:disabled+span{color:#77817b;background:#e6e9e3}
 #rbox .pr{list-style:none;margin:10px 0 0;padding:0}#rbox .pr>li{display:block;border-top:1px solid #0004;padding:9px 0 3px}
 .pr .hd{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;font-weight:600;font-size:18px}.pr .hd>:last-child{text-align:right;white-space:nowrap}.pr .rz{margin:3px 0 4px 30px}
@@ -762,6 +762,14 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 #obox{padding:2px 6px 6px;width:100%;max-width:640px;margin:auto}#obox p{margin:0}#oname{font-size:20px;font-weight:600;line-height:1.2}#onote{min-height:2.8em}
 #obox label{display:flex;justify-content:space-between;font-weight:600}#okm{width:100%;height:44px;margin:0;accent-color:var(--r);cursor:pointer;touch-action:pan-y}#obox .row .go{flex:1}
 @media(max-height:500px){#okruh{flex-direction:row}#obox{width:44%;margin:auto 0}}
+/* větší ovládání: zvětší se panely, mapy a fotky ne */
+#menu .in,#tools,#open,#panel .row,#hs,#hints>div,#rbox,#grp .in,#obox,#load p,#load .row,#banner{zoom:var(--ui)}#top{zoom:min(var(--ui),1.15)}
+#game.p #pano{bottom:calc(78px*var(--ui))}
+#vel p{margin:10px 0 5px;font-weight:600}#vuk{font-size:calc(16px*var(--ml));line-height:1.2;overflow-wrap:anywhere;background:#f4f0e2;border-radius:6px;padding:8px 10px}
+.vb #blz{display:none}
+.vb #open{font-size:17px}.vb #hc{position:sticky;bottom:0}@media(max-width:430px){.leaflet-container .leaflet-control-attribution{white-space:nowrap;font-size:9px}}
+@media(max-width:600px){.vb .big{font-size:27px}.vb h1{font-size:36px!important}.vb #panel .row{flex-wrap:wrap}.vb #panel .row button{flex:1}.vb #panel .row #ok{flex:1 1 100%;order:-1;min-height:48px}.vb #shut,.vb #hint2{min-height:42px}.vb #game.p #tools{bottom:78px}.vb #game.p #tools button{min-height:46px}.vb #game.p #open{left:12px;width:auto}.vb #game.p #pano{bottom:calc(132px*var(--ui))}}
+@media(max-height:500px) and (orientation:landscape){.vb #game.map #tools{max-width:calc(50vw/var(--ui) - 12px);gap:4px}.vb #game.map #tools>button{padding:0 6px;font-size:14px}.vb #game.map #shots button{min-width:30px;padding:0 3px}.vb #game.map #shots span{min-width:24px}.vb #tools>button,.vb #open{padding:0 8px}.vb #open,.vb #game.p #open{width:170px}.vb #menu h1{font-size:26px}.vb #rbox .big{font-size:26px}}
 #gate{z-index:50;background:var(--y);overflow:auto}#gate .in{max-width:480px;margin:auto;padding:26px 16px 32px}#gate h1{margin-bottom:12px}
 #gate input,#gate textarea{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit;font-size:17px;margin:4px 0 10px}#gate textarea{height:130px;font-size:14px;word-break:break-all}
 #gate p{margin:0 0 12px}#gerr2,#serr{font-weight:600;color:#a3121d;min-height:1.4em}
@@ -778,7 +786,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 #gown{margin-top:14px;display:grid;gap:8px}#gleave{width:100%;margin-top:8px}
 .pl i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;border:2px solid #fff;box-shadow:0 0 0 1px var(--ink);vertical-align:-1px}
 #rbox .rank li{grid-template-columns:22px 1fr auto auto}
-.leaflet-tooltip.who{padding:1px 6px;font-size:13px;border:0}
+.leaflet-tooltip.who{padding:1px 6px;font-size:calc(13px*var(--ml));border:0}
 #banner{position:fixed;z-index:20;left:12px;right:12px;top:64px;background:var(--r);color:#fff;font-weight:600;border-radius:6px;padding:10px 14px;text-align:center}
 #load #force{background:var(--y)}
 /* výsledek */
@@ -798,7 +806,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .pin b::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
 .leaflet-container{font:inherit;font-size:13px}
 .leaflet-control-attribution{font-size:11px}
-.leaflet-tooltip{font-weight:600;font-size:14px;color:var(--ink)}
+.leaflet-tooltip{font-weight:600;font-size:calc(14px*var(--ml));color:var(--ink)}
 #hints{position:absolute;inset:0;z-index:8;background:#10150fb0;display:flex;align-items:flex-end;justify-content:center}
 #hints>div{background:var(--y);color:var(--ink);width:100%;max-width:560px;max-height:100%;overflow:auto;padding:14px;border-radius:12px 12px 0 0}
 #hints h2{margin:0;font-size:26px;line-height:1.1;font-weight:800}
@@ -809,7 +817,38 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 #hc{width:100%;border:2px solid var(--ink)}
 #hs{font-weight:600;font-size:16px;line-height:1.25;padding:0 4px;color:var(--ink)}
 @media(min-width:820px) and (min-height:501px){#hints{align-items:center}#hints>div{border-radius:12px}}
-@media(max-height:500px){#panel{height:94%}#res{flex-direction:row}#res #rmap{min-height:0}#res #rbox{width:46%;max-height:100%;margin:0}#tools{right:auto}#open{left:auto;width:220px}#game.p #open{left:auto;width:220px}#tools{bottom:16px}}
+#fs{width:100%;border:2px solid var(--ink);margin-top:8px}#fs2{display:none;min-height:44px;width:44px;padding:0}#fs2 svg{display:block;margin:auto}
+@media(max-height:500px) and (orientation:landscape){
+ /* menu: vlevo mapa, vpravo nastavení s tlačítkem Hrát pořád po ruce */
+ #menu .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:12px 16px 0;align-items:start;min-height:0}
+ #menu .in>div{position:sticky;top:12px}#menu h1{font-size:34px}#menu h1+p{display:none}
+ #menu #cz{max-height:calc(100vh/var(--ui) - 222px);min-height:90px;margin-top:8px}#where{margin-top:2px;min-height:44px;font-size:18px;line-height:1.15}#where button{min-height:40px}#whint{margin-top:0;min-height:2.8em;line-height:1.3}#own{margin-top:6px}
+ #set fieldset{margin-bottom:10px}#set{padding-bottom:12px}#start{position:sticky;bottom:8px;z-index:2;box-shadow:0 0 0 8px var(--y)}#group{margin-top:8px}
+ /* hra: fotka přes celou obrazovku, po otevření mapy vedle sebe */
+ #fs2{display:block}
+ #panel{left:auto;right:0;top:0;height:100%;width:50%;border-radius:0;transform:translateX(105%)}
+ #hint2{display:none}#hs{font-size:15px}
+ #game.map #view,#game.p.map #pano{right:50%}#game.map #top,#game.p.map #top{right:50%}#game.map #open{display:none}
+ #top{padding:8px;gap:6px}#top .tag{padding:0 9px}#quit{padding:0 10px}
+ #tools,#game.p #tools{left:8px;right:auto;bottom:10px;gap:6px}#tools>button{padding:0 10px}
+ #game.map #tools{max-width:calc(50% - 16px)}
+ #open,#game.p #open{left:auto;right:8px;bottom:10px;width:220px}
+ #hints{align-items:center}#hints>div{max-width:780px;border-radius:10px;padding:12px}#hints #hl{display:grid;grid-template-columns:1fr 1fr;gap:8px}#hints #hl>*{margin:0}#hc{margin-top:8px}
+ /* výsledky: mapa vlevo, další kolo vždycky vidět */
+ #res{flex-direction:row}#res #rmap{min-height:0}#res #rbox{width:46%;max-height:100%;margin:0;padding:10px 14px 12px}
+ #rbox>.go{position:sticky;bottom:-2px;z-index:2;margin-top:8px;box-shadow:0 0 0 8px var(--y)}
+ /* skupina ve dvou sloupcích */
+ #grp .in{max-width:900px;padding:12px 16px 16px}#grp h1{font-size:34px}
+ #gin:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 24px}#gin>p,#gin>label,#gin>#gname{grid-column:1/-1}#gin>p{margin:4px 0 8px}#grp .bx{margin-top:12px}
+ #groom:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;align-items:start}#groom>*{grid-column:1;margin-top:0;margin-bottom:0}#groom>#gpl,#groom>#gst,#groom>#gown,#groom>#grdy{grid-column:2}#groom>#gst{grid-row:1}#groom>#gpl{grid-row:2/span 3}
+ #banner{top:8px;left:25%;right:25%;padding:7px 12px}
+ .leaflet-container .leaflet-control-attribution{white-space:nowrap;font-size:9px}
+}
+@media(max-height:500px) and (max-width:760px) and (orientation:landscape){
+ #game.map #tools{gap:4px;max-width:calc(50% - 12px)}#game.map #tools>button{padding:0 7px;font-size:15px}#game.map #shots button{min-width:32px;padding:0 4px}#game.map #shots span{min-width:26px}
+ #rbox .sum,#rbox>:first-child{font-size:28px!important}#rbox>:first-child *{font-size:inherit}
+ #hints>div{padding:8px 10px}#hints h2{font-size:21px}#hints p{margin:0 0 6px}#hints #hl{gap:6px}#hints #hl button{min-height:44px;padding-top:4px;padding-bottom:4px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
@@ -843,6 +882,10 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   <fieldset><legend>Kolik bodů může ubrat čas</legend><div class="seg" id="s-v"></div><p class="note" id="vnote"></p></fieldset>
   <button class="go" id="start">Hrát</button>
   <button type="button" id="group">Hrát ve skupině</button>
+  <button type="button" id="fs" hidden>Celá obrazovka na šířku</button>
+  <details id="vel"><summary>Velikost písma</summary>
+   <p>Popisky na mapě</p><div class="seg" id="s-vm"></div><p id="vuk">České Budějovice</p>
+   <p>Menu a tlačítka</p><div class="seg" id="s-vu"></div><p class="note" style="font-weight:500">Platí jen v tomhle telefonu. Větších popisků se na mapu vejde míň, další se ukážou po přiblížení.</p></details>
   <p id="best"></p>
   <details><summary>Mám kód výzvy</summary><div class="row"><input type="text" id="code" placeholder="Vlož kód" autocomplete="off" spellcheck="false" aria-label="Kód výzvy"><button type="button" id="join">Hrát</button></div><p class="note" id="cerr" role="alert"></p></details>
  </form></div></main>
@@ -850,7 +893,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <section id="game" class="scr" hidden>
  <div id="view"><div class="bg"></div><img alt="Místo, které máš najít na mapě" draggable="false"></div>
  <div id="pano" hidden></div>
- <div id="top"><div class="tag"><span id="blz"></span><span id="pts">0</span></div><div class="tag" id="time" role="timer"></div><button id="quit">Konec</button></div>
+ <div id="top"><div class="tag"><span id="blz"></span><span id="pts">0</span></div><div class="tag" id="time" role="timer"></div><button id="fs2" hidden aria-label="Celá obrazovka"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button><button id="quit">Konec</button></div>
  <div id="tools"><div class="tag" id="shots" hidden><button id="prev" aria-label="Předchozí snímek">‹</button><span id="cnt"></span><button id="next" aria-label="Další snímek z okolí">›</button></div><button id="skip">Jiné místo</button><button id="hint">Nápověda</button></div>
  <button class="go" id="open">Tipnout na mapě</button>
  <div id="panel"><div id="hs" hidden></div><div id="gmap"></div><div class="row"><button id="shut">Zpět</button><button id="hint2">Nápověda</button><button class="go" id="ok" disabled>Umísti špendlík</button></div></div>
@@ -1015,6 +1058,12 @@ let tipW='B',S=Object.assign({reg:-1,tip:'B',mode:'F',n:5,t:0,v:30,key:'',move:t
 const seg=(id,name,o)=>$(id).innerHTML=o.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}"><span>${l}</span></label>`).join('');
 seg('s-n','n',[[3,'3'],[5,'5'],[10,'10']]);seg('s-t','t',[[0,'Bez limitu'],[30,'30 s'],[60,'1 min'],[180,'3 min']]);seg('s-v','v',[[0,'Nic'],[30,'Až 30 %'],[50,'Až 50 %']]);
 const X=x=>(x-12.05)*145,Y=y=>(51.08-y)*222,dP=P=>P.map(p=>'M'+p[0].map(([x,y])=>X(x).toFixed(1)+' '+Y(y).toFixed(1)).join('L')+'Z').join('');
+// velikost písma si drží každý telefon sám, do nastavení hry nepatří
+const VEL=Object.assign({m:1,u:1},store.get('vel',{}));
+seg('s-vm','vm',[[1,'Běžné'],[1.3,'Větší'],[1.6,'Velké'],[2,'Obří']]);seg('s-vu','vu',[[1,'Běžné'],[1.15,'Větší'],[1.3,'Velké']]);
+function velikost(){if(![1,1.3,1.6,2].includes(VEL.m))VEL.m=1;if(![1,1.15,1.3].includes(VEL.u))VEL.u=1;const h=document.documentElement;h.style.setProperty('--ui',VEL.u);h.style.setProperty('--ml',VEL.m);h.classList.toggle('vb',VEL.u>1.2);
+ for(const k of'mu')document.querySelectorAll(`[name=v${k}]`).forEach(i=>i.checked=+i.value===VEL[k]);if(ML!==VEL.m){ML=VEL.m;novyPlan();for(const m of[gm,rm,om])m?._pod?._update()}}
+$('vel').addEventListener('change',e=>{const k=e.target.name;if(k!=='vm'&&k!=='vu')return;VEL[k[1]]=+e.target.value;store.set('vel',VEL);velikost();e.target.closest('.seg').scrollIntoView({block:'nearest'})});
 let czk=null;
 // Celé Česko ukazuje kraje, po výběru kraje se mapa přiblíží na jeho okresy.
 function drawCZ(){const v=$('cz'),okr=isC(S.reg)?-1:S.reg>=1000?OR[S.reg-1000].o:S.reg>=100&&orOf[S.reg-100].length>1?S.reg-100:-1,k=S.reg<0||isC(S.reg)?-1:S.reg<100?S.reg:S.reg<1000?OK[S.reg-100].k:-1,z=okr>=0?100+okr:k>0?k:-1;if(czk===z)return;czk=z;
@@ -1067,28 +1116,28 @@ const VEN=[['Drážďany',51.05,13.74],['Vídeň',48.21,16.37],['Linec',48.31,14
 /* Rozvrh popisků se počítá jednou pro celé Česko, po půlstupních přiblížení.
    Co se jednou objeví, zůstane při dalším přiblížení na stejné straně své tečky. */
 const F='"Barlow Semi Condensed","Roboto Condensed",system-ui,sans-serif';
-let plan=null;
+let plan=null,ML=1; // ML = zvětšení popisků
 const novyPlan=()=>{plan={z:5,out:[],cand:null,ctx:document.createElement('canvas').getContext('2d')}};
 function kandidati(g){const C=[],w=(t,f)=>{g.font=f;return g.measureText(t).width};
- const mesto=(t,big,min)=>{const fs=t[3]>=5000?18:big===2?16:big?15:14,f=`${big?800:600} ${fs}px ${F}`,W=w(t[0],f),r=big===2?4:big?3.2:2.4;C.push({t:t[0],la:t[1],lo:t[2],f,w:W,h:fs,r,c:'#17231d',min,at:[[r+3,0],[-r-3-W,0],[-W/2,-fs*.9],[-W/2,fs*.9]]})};
+ const mesto=(t,big,min)=>{const fs=ML*(t[3]>=5000?18:big===2?16:big?15:14),f=`${big?800:600} ${fs}px ${F}`,W=w(t[0],f),r=big===2?4:big?3.2:2.4;C.push({t:t[0],la:t[1],lo:t[2],f,w:W,h:fs,r,c:'#17231d',min,at:[[r+3,0],[-r-3-W,0],[-W/2,-fs*.9],[-W/2,fs*.9]]})};
  const prah=p=>p>=450?5:p>=220?6.5:p>=90?7.5:p>=35?8:p>=12?9:9.5;
  const T=[...M.T];for(const t of T)if(t[3]>=450)mesto(t,t[3]>=900?2:t[3]>=200?1:0,prah(t[3]));
- for(const[n,la,lo]of VEN){const f=`600 13px ${F}`,W=w(n,f);C.push({t:n,la,lo,f,w:W,h:13,r:2.2,c:'#66706a',min:5,at:[[-W/2,-11],[-W/2,11]]})}
- for(const[n,la,lo]of HORY){const f=`italic 600 16px ${F}`,W=w(n,f);C.push({t:n,la,lo,f,w:W,h:16,k:1,c:'#7a5a35',min:7,at:[[-W/2,0]]})}
+ for(const[n,la,lo]of VEN){const f=`600 ${13*ML}px ${F}`,W=w(n,f);C.push({t:n,la,lo,f,w:W,h:13*ML,r:2.2,c:'#66706a',min:5,at:[[-W/2,-11*ML],[-W/2,11*ML]]})}
+ for(const[n,la,lo]of HORY){const f=`italic 600 ${16*ML}px ${F}`,W=w(n,f);C.push({t:n,la,lo,f,w:W,h:16*ML,k:1,c:'#7a5a35',min:7,at:[[-W/2,0]]})}
  // název řeky opakovaně podél toku, vždy na pevném bodě
- for(const r of M.R){if(!r[0])continue;const f=`italic 600 14px ${F}`,W=w(r[0],f);let nth=0;
+ for(const r of M.R){if(!r[0])continue;const f=`italic 600 ${14*ML}px ${F}`,W=w(r[0],f);let nth=0;
   for(const l of r[2]){const q=l.map(p=>L.CRS.EPSG3857.latLngToPoint(L.latLng(p[0],p[1]),8)),n=q.length;if(n<3)continue;
    const ord=[.5,.25,.75,.12,.38,.62,.88].map(u=>Math.min(n-2,Math.max(1,Math.round(u*(n-1)))));
    for(const i of new Set(ord)){if(krajOf(l[i][0],l[i][1])<0)continue;const j=Math.max(0,i-1),e=Math.min(n-1,i+1);let a=Math.atan2(q[e].y-q[j].y,q[e].x-q[j].x);if(a>Math.PI/2)a-=Math.PI;if(a<-Math.PI/2)a+=Math.PI;
-    C.push({t:r[0],la:l[i][0],lo:l[i][1],f,w:W,h:14,a,k:1,c:'#1d6fa8',min:(r[1]===3?8:r[1]===2?7:6.5)+(nth?nth>2?1.5:1:0)});nth++}}}
+    C.push({t:r[0],la:l[i][0],lo:l[i][1],f,w:W,h:14*ML,a,k:1,c:'#1d6fa8',min:(r[1]===3?8:r[1]===2?7:6.5)+(nth?nth>2?1.5:1:0)});nth++}}}
  for(const t of T)if(t[3]<450)mesto(t,t[3]>=200?1:0,prah(t[3]));
  return C}
 function popisky(z){if(!plan)novyPlan();const S=plan;if(!S.cand)for(const c of S.cand=kandidati(S.ctx))[c.wx,c.wy]=w8(c.la,c.lo);
- while(S.z<=Math.min(z,13)){const k=S.z,grid=new Map(),C=64;
+ while(S.z<=Math.min(z,ML>1?14:13)){const k=S.z,grid=new Map(),C=64;
   const cells=b=>{const o=[];for(let x=Math.floor(b[0]/C);x<=Math.floor(b[2]/C);x++)for(let y=Math.floor(b[1]/C);y<=Math.floor(b[3]/C);y++)o.push(x+'_'+y);return o};
   const put=b=>cells(b).forEach(c=>(grid.get(c)||grid.set(c,[]).get(c)).push(b));
   const free=b=>!cells(b).some(c=>grid.get(c)?.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]));
-  const box=(o,p,d)=>{if(o.a!=null){const cx=p.x+Math.sin(o.a)*8,cy=p.y-Math.cos(o.a)*8,hx=Math.abs(Math.cos(o.a))*o.w/2+8,hy=Math.abs(Math.sin(o.a))*o.w/2+8;return[cx-hx,cy-hy,cx+hx,cy+hy]}return[p.x+d[0]-3,p.y+d[1]-o.h*.55,p.x+d[0]+o.w+3,p.y+d[1]+o.h*.55]};
+  const box=(o,p,d)=>{if(o.a!=null){const cx=p.x+Math.sin(o.a)*8*ML,cy=p.y-Math.cos(o.a)*8*ML,hx=Math.abs(Math.cos(o.a))*o.w/2+8*ML,hy=Math.abs(Math.sin(o.a))*o.w/2+8*ML;return[cx-hx,cy-hy,cx+hx,cy+hy]}return[p.x+d[0]-3,p.y+d[1]-o.h*.55,p.x+d[0]+o.w+3,p.y+d[1]+o.h*.55]};
   const dot=(o,p)=>[p.x-o.r-1,p.y-o.r-1,p.x+o.r+1,p.y+o.r+1];
   const at=o=>L.CRS.EPSG3857.latLngToPoint(L.latLng(o.la,o.lo),k);
   for(const o of S.out){const p=at(o);put(box(o,p,[o.dx,o.dy]));if(o.r)put(dot(o,p))}
@@ -1142,10 +1191,10 @@ const Podklad=L.Renderer.extend({
   // popisky: pevná místa z rozvrhu
   g.setTransform(q,0,0,q,-b.min.x*q,-b.min.y*q);const V=[],x0=b.min.x-160,x1=b.max.x+160,y0=b.min.y-40,y1=b.max.y+40;
   for(const p of popisky(z)){if(p.z>z+.001||p.k&&f>=1)continue;const x=p.wx*k+ox,y=p.wy*k+oy;if(x>x0&&x<x1&&y>y0&&y<y1)V.push([p,x,y])}
-  g.textBaseline='middle';g.textAlign='left';g.lineWidth=3.5;
+  g.textBaseline='middle';g.textAlign='left';g.lineWidth=3.5*Math.sqrt(ML);
   const halo=(s,x,y,c)=>{g.strokeStyle='rgba(255,255,255,.88)';g.strokeText(s,x,y);g.fillStyle=c;g.fillText(s,x,y)};
-  g.beginPath();g.fillStyle='#fff';g.strokeStyle='#17231d';g.lineWidth=1.8;for(const[p,x,y]of V)if(p.r){g.moveTo(x+p.r,y);g.arc(x,y,p.r,0,7)}g.fill();g.stroke();g.lineWidth=3.5;
-  let F0='';for(let i=V.length;i--;){const[p,x,y]=V[i];if(p.f!==F0)g.font=F0=p.f;if(p.k)g.globalAlpha=1-f;if(p.a!=null){g.save();g.translate(x,y);g.rotate(p.a);halo(p.t,-p.w/2,-8,p.c);g.restore()}else halo(p.t,x+p.dx,y+p.dy,p.c);if(p.k)g.globalAlpha=1}}
+  g.beginPath();g.fillStyle='#fff';g.strokeStyle='#17231d';g.lineWidth=1.8;for(const[p,x,y]of V)if(p.r){g.moveTo(x+p.r,y);g.arc(x,y,p.r,0,7)}g.fill();g.stroke();g.lineWidth=3.5*Math.sqrt(ML);
+  let F0='';for(let i=V.length;i--;){const[p,x,y]=V[i];if(p.f!==F0)g.font=F0=p.f;if(p.k)g.globalAlpha=1-f;if(p.a!=null){g.save();g.translate(x,y);g.rotate(p.a);halo(p.t,-p.w/2,-8*ML,p.c);g.restore()}else halo(p.t,x+p.dx,y+p.dy,p.c);if(p.k)g.globalAlpha=1}}
 });
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
 // dlaždice obarvená jednou při načtení; bez povolení čtení obrázku zůstane původní šedá
@@ -1203,20 +1252,31 @@ function drawHints(){const c=cost();$('hm').textContent=c?`Za tohle kolo teď m�
 const openH=()=>{if(!G||G.lock)return;drawHints();$('hints').hidden=false};
 $('hint').onclick=$('hint2').onclick=openH;$('hc').onclick=()=>$('hints').hidden=true;$('hints').onclick=e=>{if(e.target===$('hints'))$('hints').hidden=true};
 
+/* ---- celá obrazovka a TV ---- */
+// na šířku přepne i telefon se zamčeným otáčením
+const fsT=()=>{if(document.fullscreenElement){document.exitFullscreen();return}document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>screen.orientation?.lock?.('landscape')).catch(()=>{})};
+for(const i of['fs','fs2']){$(i).hidden=!document.fullscreenEnabled;$(i).onclick=fsT}
+document.addEventListener('fullscreenchange',()=>{const f=!!document.fullscreenElement;$('fs').textContent=f?'Ukončit celou obrazovku':'Celá obrazovka na šířku';$('fs2').setAttribute('aria-label',f?'Ukončit celou obrazovku':'Celá obrazovka')});
+// při hře obrazovka nezhasne
+let wl=null;const bdi=async()=>{if(wl&&!wl.released)return;try{wl=await navigator.wakeLock?.request('screen');if(!G)spi()}catch{}},spi=()=>{wl?.release?.().catch(()=>{});wl=null};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G)bdi()});
+// otevřená mapa ubere na šířku místo fotce, ta se musí znovu vejít
+new MutationObserver(()=>{const u=$('panel').classList.contains('up');if($('game').classList.contains('map')===u)return;$('game').classList.toggle('map',u);if(matchMedia('(max-height:500px) and (orientation:landscape)').matches)requestAnimationFrame(()=>dispatchEvent(new Event('resize')))}).observe($('panel'),{attributes:true,attributeFilter:['class']});
+
 /* ---- průběh hry ---- */
 let G=null,tick,hist=false;
 const arm=()=>{try{history.pushState({kvc:1},'');hist=true}catch{}};
 addEventListener('popstate',()=>{if(!hist)return;hist=false;if(!$('okruh').hidden){oback=false;$('okruh').hidden=true;if(R?.edit)arm();return}if(!$('hints').hidden){$('hints').hidden=true;arm()}else if($('panel').classList.contains('up')&&$('res').hidden){$('panel').classList.remove('up');arm()}else if(R?.edit){R.edit=false;screen('grp');lobby();arm()}else menu()});
 const get=(g,i)=>{if(g.grp)return byCode(g.code);const used=g.locs.filter(Boolean),f=g.fixed?.[i];if(!f)return S.mode==='P'?panoRandom(S.reg,used):photoRandom(S.reg,used);return S.mode==='P'?loadPano().then(()=>({k:'P',...f})):photoById(f)};
 const fetchR=(g,i)=>g.q[i]??=get(g,i).then(l=>g.locs[i]=l);
-function start(fixed){$('menu').hidden=true;$('res').hidden=true;$('game').hidden=false;initMaps();if(!hist)arm();G={i:0,locs:[],q:[],rounds:[],fixed,sum:0};play()}
+function start(fixed){$('menu').hidden=true;$('res').hidden=true;$('game').hidden=false;initMaps();if(!hist)arm();G={i:0,locs:[],q:[],rounds:[],fixed,sum:0};bdi();play()}
 function fail(e){$('load').hidden=false;$('load').classList.remove('busy');$('retry').hidden=false;
  $('lmsg').textContent=e.message==='key'?'Mapy.com klíč odmítly. '+(KLIC?'Napiš tomu, kdo ti hru poslal.':'Zkontroluj ho v menu.'):e.message==='gone'?'Fotka z téhle výzvy už není dostupná.':e.net?'Nejde se připojit k fotkám. Zkontroluj internet. Pokud hru vidíš jen v náhledu aplikace, stáhni soubor a otevři ho v Chromu.':isC(S.reg)?'V tomhle okruhu už jsem další místo nenašel. Vrať se do menu a zvětši ho, nebo zvol panorama.':'Tady se nepodařilo najít vhodné místo.'}
 async function play(){const g=G,i=g.i;g.lock=true;g.guess=null;g.h={};hl?.remove();hl=L.featureGroup().addTo(gm);$('hs').hidden=true;$('hints').hidden=true;clearInterval(tick);$('panel').classList.remove('up');$('res').hidden=true;
  $('load').hidden=false;$('load').classList.add('busy');$('retry').hidden=true;$('lmsg').textContent='Hledám místo…';
  if(gpin){gpin.remove();gpin=null}$('ok').disabled=true;$('ok').textContent=S.tip==='O'?'Vyber okres':'Umísti špendlík';g.o=null;$('game').classList.toggle('p',S.mode==='P');gm._okr=S.tip==='O';gm._reg=S.reg;gm._pod?._update();gm.fitBounds(llb(S.reg));
  $('blz').innerHTML=Array.from({length:S.n},(_,k)=>`<i class="${k<i?'d':k===i?'n':''}" style="--c:${COL[k%4]}"></i>`).join('');$('blz').hidden=S.n>5;
- $('pts').textContent=(S.n>5?`${i+1}/${S.n} · `:'')+fmtP(g.sum)+' b.';
+ $('pts').textContent=(S.n>5||VEL.u>1.2?`${i+1}/${S.n} · `:'')+fmtP(g.sum)+' b.';
  $('time').hidden=!S.t&&!S.v;$('time').classList.remove('hot');$('time').textContent=clock(S.t);g.t0=null;g.ex=null;skR();$('skip').hidden=!!g.fixed;$('skip').disabled=!!g.sw;if(g.grp)skipSt();
  try{const l=await fetchR(g,i);if(g!==G)return;
   const P=l.k==='P';$('view').hidden=P;$('pano').hidden=!P;$('shots').hidden=true;
@@ -1237,7 +1297,7 @@ let skt;const skR=()=>{clearTimeout(skt);delete $('skip').dataset.s;$('skip').te
 $('skip').onclick=()=>{const b=$('skip');if(!G||G.lock)return;if(!b.dataset.s){b.dataset.s=1;b.textContent='Vyměnit?';skt=setTimeout(skR,2500);return}skR();
  if(G.grp){R.me.sw=R.k;skipSt();if(R.host)hostTick();if(R)beat(true);return}G.sw=true;G.t0=null;G.q[G.i]=null;G.locs[G.i]=null;play()};
 $('retry').onclick=()=>{if(R?.retry){const f=R.retry;R.retry=null;f()}else if(G)play()};
-const menu=()=>{roomClose();$('grp').hidden=true;$('force').hidden=true;lobby();if(hist){hist=false;try{history.back()}catch{}}G=null;clearInterval(tick);pano?.destroy?.();pano=null;$('game').hidden=true;$('res').hidden=true;$('menu').hidden=false;paint()};
+const menu=()=>{roomClose();$('grp').hidden=true;$('force').hidden=true;lobby();if(hist){hist=false;try{history.back()}catch{}}G=null;spi();clearInterval(tick);pano?.destroy?.();pano=null;$('game').hidden=true;$('res').hidden=true;$('menu').hidden=false;paint()};
 $('back').onclick=menu;let qt;$('quit').onclick=()=>{if($('quit').dataset.s){delete $('quit').dataset.s;$('quit').textContent='Konec';menu()}else{$('quit').dataset.s=1;$('quit').textContent='Opravdu?';clearTimeout(qt);qt=setTimeout(()=>{delete $('quit').dataset.s;$('quit').textContent='Konec'},2500)}};
 
 /* ---- výsledky ---- */
@@ -1249,7 +1309,7 @@ function drawTip(l,r,c,i,name,many){if(!r?.q)return;const a=[l.lat,l.lon];let b=
 // jména nad sebe, když jsou špendlíky u sebe; kilometry krátkých čar pod místo
 function labels(){const bx=[],near=[];for(const[m,t]of who){const p=rm.latLngToContainerPoint(m.getLatLng());let y=-28;const w=t.length*4+8;while(bx.some(b=>Math.abs(b[0]-p.x)<b[2]+w&&Math.abs(b[1]-(p.y+y))<21))y-=21;bx.push([p.x,p.y+y,w]);m.bindTooltip(lbl(t),{permanent:true,direction:'top',offset:[0,y],className:'who'})}
  for(const[a,b,f,c,t]of kms){const p=rm.latLngToContainerPoint(a),q=rm.latLngToContainerPoint(b),sh=p.distanceTo(q)<90;let k=0;if(sh){k=near.filter(n=>n.distanceTo(p)<40).length;near.push(p)}
-  L.marker(sh?a:[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],{interactive:false,zIndexOffset:900,icon:L.divIcon({className:'kml',iconSize:[0,0],html:`<span style="--c:${c};margin-top:${sh?16+k*24:0}px">${t}</span>`})}).addTo(layer)}
+  L.marker(sh?a:[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f],{interactive:false,zIndexOffset:900,icon:L.divIcon({className:'kml',iconSize:[0,0],html:`<span style="--c:${c};margin-top:${sh?16+k*(8+16*ML):0}px">${t}</span>`})}).addTo(layer)}
  kms=[];who=[]}
 function resMap(){if(!rm)rm=mk('rmap');rm._okr=S.tip==='O';rm._reg=S.reg;rm._pod?._update();rm.invalidateSize();layer?.remove();layer=L.featureGroup().addTo(rm);kms=[];who=[]}
 function drawPlace(l,t,many){const a=[l.lat,l.lon];if(S.tip==='O'&&!many)okL(okresOf(...a),COL[0]).setStyle({weight:3,fillOpacity:.25}).addTo(layer);L.marker(a,{icon:pin(COL[0]),zIndexOffset:500,interactive:false}).addTo(layer).bindTooltip(lbl(t),{permanent:true,direction:'right',offset:[10,-14],className:'who'})}
@@ -1499,6 +1559,6 @@ for(const t of['pointerup','pointercancel'])V.addEventListener(t,e=>pt.delete(e.
 V.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
 addEventListener('resize',()=>{if(!$('game').hidden&&!V.hidden)fit()});
 addEventListener('keydown',e=>{if($('game').hidden||!$('res').hidden)return;if(e.target.closest?.('#gmap'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-paint();
+velikost();paint();
 }
 </script></body></html>
