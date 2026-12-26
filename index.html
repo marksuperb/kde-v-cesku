@@ -985,7 +985,7 @@ const single=r=>isC(r)?inC(r).o.size<2:r===0||r>=100; // hraje se v jediném okr
       okres nebo kraj: trefa 5000, vedle nejvýš 1500 a klesá podle vzdálenosti od hranice tipnuté oblasti
    2. nápovědy odečtou pevná procenta ze základu (dohromady nejvýš 85 %)
    3. čas odečte 0 až v % ze zbytku, rovnoměrně do konce limitu (bez limitu do 3 minut) */
-const rawOf=(km,set)=>{const k=scl(set.reg);return set.tip!=='B'?(km===0?5000:Math.round(1500*Math.exp(-km/k))):km<=Math.max(.1,k/100)?5000:Math.round(5000*Math.exp(-km/k))};
+const rawOf=(km,set)=>{const k=isC(set.reg)?Math.max(1.212,scl(set.reg)):scl(set.reg);return set.tip!=='B'?(km===0?5000:Math.round(1500*Math.exp(-km/k))):km<=Math.max(.1,k/100)?5000:Math.round(5000*Math.exp(-km/k))};
 // nápovědy dostupné v daném nastavení: klíč, srážka v %, popis v nabídce, krátký název do rozpisu
 function HS(set){const{tip,reg}=set,K=tip==='K',cz=reg<0,o=single(reg),ok=okrIn(reg),praha=ok.length===1&&ok[0]===0,kr=krIn(reg),n=K?Math.ceil(kr.length/2):cz?20:Math.ceil(ok.length/2),r=isC(reg)?unC(reg).r:0;
  return[!praha&&['reka',15,'Nejbližší větší řeka, zvýrazní se na mapě','řeka'],!praha&&['pismeno',r?r<=12?25:r<=30?15:10:reg>=1000?25:o?15:10,cz?'První písmeno a délka názvu nejbližší vesnice':'První písmeno nejbližší vesnice','písmeno obce'],
@@ -1421,7 +1421,7 @@ const okLoc=c=>c&&(Number.isInteger(c.f)&&c.f>0&&(c.m==null||Array.isArray(c.m)&
 const okC=r=>{if(!isC(r)||r>1e6+3000*7000*128)return false;const c=unC(r);return KM.includes(c.r)&&krajOf(c.la,c.lo)>=0&&inC(r).ar>0};
 const okReg=r=>Number.isInteger(r)&&(r>=-1&&r<14||r>=100&&r<100+OK.length||r>=1000&&r<1000+OR.length||okC(r));
 const okSet=s=>s&&/^[FP]$/.test(s.mode)&&/^[BOK]$/.test(s.tip)&&okReg(s.reg)&&[3,5,10].includes(s.n)&&[0,30,60,180].includes(s.t)&&[0,30,50].includes(s.v)&&tipOk(s.tip,s.reg);
-const PV=6; // verze domluvy mezi telefony, musí být u všech stejná
+const PV=7; // verze domluvy mezi telefony, musí být u všech stejná
 const jm=s=>String(s??'').replace(/\s+/g,' ').trim().slice(0,14)||'Hráč';
 // místo podle kódu; stejné se nestahuje dvakrát
 const byCode=c=>{const k=JSON.stringify(c);return R.pre.get(k)||(()=>{const p=c.f?photoByCode(c):loadPano().then(()=>({k:'P',lat:c.p[0],lon:c.p[1]}));R.pre.set(k,p);p.catch(()=>R?.pre.delete(k));return p})()};
