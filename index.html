@@ -1056,9 +1056,11 @@ async function info(ids){
  const q_=`pageids=${ids.join('|')}&prop=imageinfo|coordinates|categories&cllimit=500&clshow=!hidden&colimit=50&iiprop=url|size|extmetadata&iiextmetadatafilter=Artist|LicenseShortName|DateTimeOriginal&iiurlwidth=1920`;
  const m=new Map();for(let n=0,c='';n<8;n++){const j=await api(q_+c);for(const p of j.query?.pages||[]){const o=m.get(p.pageid);if(!o)m.set(p.pageid,{...p});else for(const k of['imageinfo','coordinates','categories'])if(p[k])o[k]=[...(o[k]||[]),...p[k]]}
   if(!j.continue)break;c=Object.entries(j.continue).map(([k,v])=>`&${k}=${encodeURIComponent(v)}`).join('')}
- return ids.map(i=>m.get(i)).filter(p=>p?.imageinfo?.[0]).map(p=>{const f=p.imageinfo[0],x=f.extmetadata||{};return{id:p.pageid,title:p.title.replace(/^File:/,'').replace(/\.\w+$/,'').replace(/_/g,' '),w:f.width,h:f.height,url:f.thumburl||f.url,page:f.descriptionurl,by:strip(x.Artist?.value).slice(0,80),lic:strip(x.LicenseShortName?.value),year:+(/\b(1[89]|20)\d\d\b/.exec(strip(x.DateTimeOriginal?.value))||[0])[0],cats:(p.categories||[]).map(c=>flat(c.title)).join(' | '),lat:p.coordinates?.[0]?.lat,lon:p.coordinates?.[0]?.lon}})}
+ return ids.map(i=>m.get(i)).filter(p=>p?.imageinfo?.[0]).map(p=>{const f=p.imageinfo[0],x=f.extmetadata||{};return{id:p.pageid,title:p.title.replace(/^File:/,'').replace(/\.\w+$/,'').replace(/_/g,' '),w:f.width,h:f.height,url:(f.width<=f.height*1.15&&f.width>1280?f.thumburl?.replace('/1920px-','/1280px-'):f.thumburl)||f.url,page:f.descriptionurl,by:strip(x.Artist?.value).slice(0,80),lic:strip(x.LicenseShortName?.value),year:+(/\b(1[89]|20)\d\d\b/.exec(strip(x.DateTimeOriginal?.value))||[0])[0],cats:(p.categories||[]).map(c=>flat(c.title)).join(' | '),lat:p.coordinates?.[0]?.lat,lon:p.coordinates?.[0]?.lon}})}
 const CB=/interior|exhibition|people of|portrait|maps of|coats of arms|aerial photographs from space|black and white|flora of|fauna of|paintings|documents|tombstones|signs in|information boards/;
-const fine=p=>{const a=p.w/p.h;return p.w>=1000&&a>1.15&&a<4&&!(p.year&&p.year<1995)&&!CB.test(p.cats)};
+// malá oblast: město s okolím nebo okruh do 15 km; fotek je tam míň, proto se berou i ty na výšku
+const malaO=reg=>isC(reg)?unC(reg).r<=15:reg>=1000;
+const fine=p=>{const a=p.w/p.h;return(p.w>=1000&&a>1.15&&a<4||malaO(S.reg)&&a>.55&&a<=1.15&&p.w>=700&&p.h>=1000)&&!(p.year&&p.year<1995)&&!CB.test(p.cats)};
 const preload=u=>new Promise((y,n)=>{const i=new Image();const t=setTimeout(()=>n(Error('img')),25000);i.onload=()=>{clearTimeout(t);y()};i.onerror=()=>{clearTimeout(t);n(Error('img'))};i.src=u});
 const gap=(reg,t)=>isC(reg)?Math.min(3,Math.max(.3,unC(reg).r/12))*(t>8?.4:1):t>8?.3:reg>=1000?1:3;
 const fair=(lat,lon)=>S.tip==='B'||uIn().includes(uOf(lat,lon))&&okNear(uOf(lat,lon),{lat,lon}).d>1.2;
@@ -1074,7 +1076,7 @@ async function photoKnown(reg,used){const Z=znIn(reg),V=vidM(),F=vidF();
   if(c){const s=K.find(p=>p.pageid===c.id);c.lat=s.lat;c.lon=s.lon;try{await preload(c.url)}catch{continue}return finish(c)}}
  return null}
 async function photoRandom(reg,used){if(S.zn){const l=await photoKnown(reg,used);if(l)return l}
- const V=vidM(),F=vidF(),g=vg(reg),mala=reg>=1000&&!isC(reg)||isC(reg)&&unC(reg).r<=15;
+ const V=vidM(),F=vidF(),g=vg(reg),mala=malaO(reg);if(NEF.m!==mala){NEF.clear();NEF.m=mala}
  for(let t=0;t<14;t++){
   const[la,lo]=randPt(reg);
   const L=cerstF((await near(la,lo,10000,500)).filter(p=>okT(p.title)&&!ZLE.has(p.pageid)&&!NEF.has(p.pageid)&&inside(reg,p.lat,p.lon)&&!used.some(u=>dist(u.lat,u.lon,p.lat,p.lon)<gap(reg,t))&&fair(p.lat,p.lon)),V,F,g,t,mala);
