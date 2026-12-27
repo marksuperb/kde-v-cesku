@@ -1151,6 +1151,15 @@ function finish(c,pevne){const reg=S.reg;const loc={k:'F',id:c.id,lat:c.lat,lon:
   if(K.length)loc.shots.push(...(await info(K.slice(0,14).map(p=>p.pageid))).filter(fine).slice(0,2))}catch{}})();return loc}
 
 /* ---- panorama Mapy.com ---- */
+// bez tohohle prohlížeč obsah 3D plátna po vykreslení zahodí a snímek by byl černý
+const gc0=HTMLCanvasElement.prototype.getContext;
+HTMLCanvasElement.prototype.getContext=function(t,o){return gc0.call(this,t,/webgl/.test(t)?{...o,preserveDrawingBuffer:true}:o)};
+const SNAP=new Map(),sk=l=>l.lat.toFixed(6)+','+l.lon.toFixed(6);
+function snapPano(l){if(!l||l.shots)return;try{const P=$('pano'),B=P.getBoundingClientRect();if(!B.width||!B.height)return;
+  const k=Math.min(1,960/Math.max(B.width,B.height)),c=document.createElement('canvas');c.width=Math.round(B.width*k);c.height=Math.round(B.height*k);const x=c.getContext('2d');let n=0;
+  for(const v of P.querySelectorAll('canvas')){const r=v.getBoundingClientRect();if(r.width<B.width/3||!v.width)continue;x.drawImage(v,(r.left-B.left)*k,(r.top-B.top)*k,r.width*k,r.height*k);n++}
+  if(!n)return;const t=document.createElement('canvas');t.width=t.height=8;const y=t.getContext('2d');y.drawImage(c,0,0,8,8);const d=y.getImageData(0,0,8,8).data;
+  if(d.every((q,i)=>i%4===3||q<8))return;SNAP.set(sk(l),c.toDataURL('image/jpeg',.72))}catch{}}
 let panoLib;
 const loadPano=()=>panoLib??=new Promise((y,n)=>{const s=document.createElement('script');s.src='https://api.mapy.cz/js/panorama/v1/panorama.js';s.onload=y;s.onerror=()=>{panoLib=null;n(Object.assign(Error('net'),{net:1}))};document.head.append(s)});
 async function panoRandom(reg,used){await loadPano();const V=vidM(),g=S.zn?.15:vg(reg);let old=null,nv=0;
@@ -1513,7 +1522,7 @@ async function play(){const g=G,i=g.i;g.lock=true;g.guess=null;g.h={};hl?.remove
  }catch(e){g.q[i]=null;if(g===G)fail(e)}}
 const clock=s=>`${s/60|0}:${String(s%60).padStart(2,'0')}`;
 function run(){G.t0??=performance.now();if(!S.t){if(S.v){const g=G;tick=setInterval(()=>{if(G===g)$('time').textContent=clock(Math.max(0,(performance.now()-g.t0)/1000|0))},250)}return}const end=G.end??Date.now()+S.t*1000;let ts=0;tick=setInterval(()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));$('time').textContent=clock(s);$('time').classList.toggle('hot',s<=10);if(s!==ts){ts=s;if(s&&s<=10)zvuk(s<4?'tik2':'tik')}if(!s)done()},250)}
-function done(){if(!G||G.lock)return;G.lock=true;clearInterval(tick);const l=G.locs[G.i],q=G.guess,o=q&&G.o!=null?G.o:null,km=q?(o!=null?okD(o,l):dist(q.lat,q.lng,l.lat,l.lon)):null,t=Math.round(Math.min(S.t||1e9,Math.max(0,(performance.now()-G.t0)/1000))*10)/10,r=resOf({q:q?[+q.lat.toFixed(5),+q.lng.toFixed(5)]:null,km:q?+km.toFixed(3):null,o,raw:q?rawOf(km,S):0,t,h:Object.keys(G.h)},S);
+function done(){if(!G||G.lock)return;G.lock=true;clearInterval(tick);const l=G.locs[G.i];snapPano(l);const q=G.guess,o=q&&G.o!=null?G.o:null,km=q?(o!=null?okD(o,l):dist(q.lat,q.lng,l.lat,l.lon)):null,t=Math.round(Math.min(S.t||1e9,Math.max(0,(performance.now()-G.t0)/1000))*10)/10,r=resOf({q:q?[+q.lat.toFixed(5),+q.lng.toFixed(5)]:null,km:q?+km.toFixed(3):null,o,raw:q?rawOf(km,S):0,t,h:Object.keys(G.h)},S);
  r.l=l;statZ(r,l);$('hints').hidden=true;G.sum+=r.p;if(G.grp){sent(r);return}G.rounds.push(r);result()}
 // výsledek kola; body se vždy dopočítají stejnou funkcí, i z dat přijatých ze sítě
 function resOf(g,set){const isN=x=>typeof x==='number'&&isFinite(x),r={q:null,km:null,o:null,raw:0,t:0,h:[],p:0};if(!g||typeof g!=='object')return r;
@@ -1575,9 +1584,10 @@ const nahl=u=>u.replace(/\/(1920|1280)px-/,'/330px-');
 const jmO=l=>okN(okresOf(l.lat,l.lon)).replace(/^o/,'O')||'místo';
 function prehled(B,rs){if(!rs.length)return;B.append(el('h3','Kde to bylo'));const o=el('ol',null,'prh');rs.forEach((r,i)=>{const li=el('li'),b=el('button'),f=el('span',null,'fo');b.type='button';b.style.setProperty('--c',COL[i%4]);f.append(el('i',i+1));
   if(r.l.shots?.[0]){const im=el('img'),u=r.l.shots[0].url;im.alt='';im.loading='lazy';im.src=nahl(u);im.onerror=()=>{im.onerror=null;im.src=u};f.prepend(im)}
+  else if(SNAP.has(sk(r.l))){const im=el('img');im.alt='';im.src=SNAP.get(sk(r.l));f.prepend(im)}
   b.append(f,el('strong',single(S.reg)?obecU(r.l.lat,r.l.lon):jmO(r.l)),el('span',(r.q?(r.o!=null&&r.km?fmtD(r.km):resD(r)):'bez tipu')+' · '+fmtP(r.p)+' b.'));b.onclick=()=>misto(rs,i);li.append(b);o.append(li)});B.append(o)}
 let mi=null;
-function misto(rs,i){mi={rs,i};const r=rs[i],l=r.l,f=l.shots?.[0],D=$('mbox');$('misto').hidden=false;$('mim').hidden=!f;$('misto').classList.toggle('bezf',!f);if(f){$('mim').src=f.url;$('mim').alt=f.title}
+function misto(rs,i){mi={rs,i};const r=rs[i],l=r.l,f=l.shots?.[0],z=f?null:SNAP.get(sk(l)),D=$('mbox');$('misto').hidden=false;$('mim').hidden=!f&&!z;$('misto').classList.toggle('bezf',!f&&!z);if(f){$('mim').src=f.url;$('mim').alt=f.title}else if(z){$('mim').src=z;$('mim').alt='Poslední pohled z panoramatu'}
  const p=el('p');p.append(el('strong',place(l)),' · nejblíž je '+obecU(l.lat,l.lon),f?' · '+f.title:'');D.replaceChildren(el('h2',`${i+1}. místo`),p);
  if(r.vs){const o=el('ol',null,'vs');[...r.vs].sort((a,b)=>b.p-a.p).forEach(v=>{const li=el('li'),t=el('span',null,'pl'),d=el('i');d.style.background=pcol(v.i);t.append(d,v.n);li.append(t,el('span',v.d),el('b',fmtP(v.p)));o.append(li)});D.append(o)}
  else D.append(el('p',(r.q?(r.o!=null?resD(r)+(r.km?', '+fmtD(r.km)+' od '+(S.tip==='K'?'kraje':'okresu'):''):'Vedle o '+fmtD(r.km)):'Bez tipu')+` · ${fmtP(r.p)} bodů`));
@@ -1764,7 +1774,7 @@ function table(B,s){const o=el('ol',null,'rank');s.ps.map((p,i)=>[p,i]).sort((a,
 function tableR(B,s){const o=el('ol',null,'pr');s.ps.map((p,i)=>[p,i]).sort((a,b)=>b[0].sc-a[0].sc).forEach(([p,i],n)=>{const li=el('li'),h=el('div',null,'hd'),r=s.res[p.id];h.append(el('span',n+1+'.'),tag(p,i,p.on?'':' – odpojeno'),el('span',`celkem ${fmtP(p.sc)}`));li.append(h);li.append(rozpis(r,s.set,true));o.append(li)});B.append(o)}
 const vyh=n=>n===1?'1 výhra':n>1&&n<5?n+' výhry':n+' výher';
 function tabV(B,ev){if(!ev?.g)return;const d=el('div',null,'vec');d.append(el('h3','Dnešní večer'),el('p',ev.g===1?'Po první hře':`Po ${ev.g} hrách`,'note'));const o=el('ol',null,'rank');ev.e.forEach((x,i)=>{const li=el('li');li.append(el('span',i+1+'.'),el('span',x.n+(x.g<ev.g?` (${x.g}×)`:'')),el('b',vyh(x.w)),el('span',fmtP(x.p)));o.append(li)});d.append(o);B.append(d)}
-function groupRes(s){clearInterval(tick);clearInterval(R.cd);const show=l=>{if(!R||R.shown!==s.gid+s.k||R.st.ph!=='res')return;G=null;R.g.locs[s.r]=l;screen('res');const B=$('rbox'),me=s.res[pid]||resOf(null,s.set);R.g.rounds[s.r]={...me,l,vs:s.ps.map((p,i)=>({n:p.name+(p.id===pid?' (ty)':''),i,d:resD(s.res[p.id]),p:s.res[p.id].p}))};
+function groupRes(s){clearInterval(tick);clearInterval(R.cd);const show=l=>{if(!R||R.shown!==s.gid+s.k||R.st.ph!=='res')return;if(!SNAP.has(sk(l))&&G&&!$('game').hidden)snapPano(l);G=null;R.g.locs[s.r]=l;screen('res');const B=$('rbox'),me=s.res[pid]||resOf(null,s.set);R.g.rounds[s.r]={...me,l,vs:s.ps.map((p,i)=>({n:p.name+(p.id===pid?' (ty)':''),i,d:resD(s.res[p.id]),p:s.res[p.id].p}))};
   B.replaceChildren(...head(resD(me),fmtP(me.p)+' b.',me.p/5000));
   const p=el('p');p.append(el('strong',place(l)),l.shots?' · '+l.shots[0].title+' · ':' · ',link(mapy(l),'Otevřít na Mapy.com'));B.append(p);
   tableR(B,s);
