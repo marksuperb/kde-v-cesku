@@ -1556,10 +1556,10 @@ const nahl=u=>u.replace(/\/(1920|1280)px-/,'/330px-');
 const jmO=l=>okN(okresOf(l.lat,l.lon)).replace(/^o/,'O')||'místo';
 function prehled(B,rs){if(!rs.length)return;B.append(el('h3','Kde to bylo'));const o=el('ol',null,'prh');rs.forEach((r,i)=>{const li=el('li'),b=el('button'),f=el('span',null,'fo');b.type='button';b.style.setProperty('--c',COL[i%4]);f.append(el('i',i+1));
   if(r.l.shots?.[0]){const im=el('img'),u=r.l.shots[0].url;im.alt='';im.loading='lazy';im.src=nahl(u);im.onerror=()=>{im.onerror=null;im.src=u};f.prepend(im)}
-  b.append(f,el('strong',jmO(r.l)),el('span',(r.q?(r.o!=null&&r.km?fmtD(r.km):resD(r)):'bez tipu')+' · '+fmtP(r.p)+' b.'));b.onclick=()=>misto(rs,i);li.append(b);o.append(li)});B.append(o)}
+  b.append(f,el('strong',single(S.reg)?obecU(r.l.lat,r.l.lon):jmO(r.l)),el('span',(r.q?(r.o!=null&&r.km?fmtD(r.km):resD(r)):'bez tipu')+' · '+fmtP(r.p)+' b.'));b.onclick=()=>misto(rs,i);li.append(b);o.append(li)});B.append(o)}
 let mi=null;
 function misto(rs,i){mi={rs,i};const r=rs[i],l=r.l,f=l.shots?.[0],D=$('mbox');$('misto').hidden=false;$('mim').hidden=!f;$('misto').classList.toggle('bezf',!f);if(f){$('mim').src=f.url;$('mim').alt=f.title}
- const p=el('p');p.append(el('strong',place(l)),f?' · '+f.title:'');D.replaceChildren(el('h2',`${i+1}. místo`),p);
+ const p=el('p');p.append(el('strong',place(l)),' · nejblíž je '+obecU(l.lat,l.lon),f?' · '+f.title:'');D.replaceChildren(el('h2',`${i+1}. místo`),p);
  if(r.vs){const o=el('ol',null,'vs');[...r.vs].sort((a,b)=>b.p-a.p).forEach(v=>{const li=el('li'),t=el('span',null,'pl'),d=el('i');d.style.background=pcol(v.i);t.append(d,v.n);li.append(t,el('span',v.d),el('b',fmtP(v.p)));o.append(li)});D.append(o)}
  else D.append(el('p',(r.q?(r.o!=null?resD(r)+(r.km?', '+fmtD(r.km)+' od '+(S.tip==='K'?'kraje':'okresu'):''):'Vedle o '+fmtD(r.km)):'Bez tipu')+` · ${fmtP(r.p)} bodů`));
  const c=el('p',null,'note');if(f)c.append(`Foto: ${f.by||'neznámý autor'}, ${f.lic}, `,link(f.page,'Wikimedia Commons'),' · ');c.append(link(mapy(l),'Otevřít na Mapy.com'));D.append(c);$('mpr').disabled=!i;$('mda').disabled=i===rs.length-1}
