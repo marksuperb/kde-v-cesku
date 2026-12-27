@@ -786,6 +786,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .dva{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.dva>p{grid-column:1/-1}@media(max-width:480px){.dva{grid-template-columns:1fr}}#stat ol{list-style:none;margin:0;padding:0}#stat li{display:grid;grid-template-columns:minmax(0,1fr) auto 50px;gap:10px;padding:6px 0;border-top:1px solid #0003}#stat li>:nth-child(n+2){text-align:right}#stat li>:nth-child(2){font-size:15px}
 #sbox>div>button{width:100%;margin-top:8px}#sbox>div>button:last-child{border:2px solid var(--ink)}
 @media(min-width:660px){#sbox:has(>div+div){display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}}
+#souhrn{display:none}#novp{margin:0 0 12px;font-weight:700}#nova fieldset{margin-bottom:10px}.obr .row.hotovo{display:flex;gap:8px;background:var(--y);padding-top:4px}#nova .row.hotovo button{min-height:54px}#novz{flex:0 0 32%;border:2px solid var(--ink)}#novs{flex:1;margin:0}
+@media(max-height:500px) and (orientation:landscape){#nova .in{max-width:900px;padding-top:8px}#nova h1{display:none}#novp{margin-bottom:4px}#nova fieldset{margin-bottom:6px}#nova .row.hotovo{margin-bottom:8px}#nova .row.hotovo button{min-height:44px}}
 @media(max-height:500px) and (orientation:landscape){#nast .in,#vyz .in{max-width:900px;padding-top:8px}#nast h1{display:none}#vyz h1{font-size:28px;margin-bottom:0}#vyz p{margin:4px 0 8px}#nast #zal{margin-bottom:8px;padding-top:0}#zal button{min-height:42px}#nast .hotovo,#vyz .hotovo{min-height:44px;margin-bottom:8px;box-shadow:0 0 0 8px var(--y)}#nast fieldset{margin-bottom:8px}#dal button{min-height:46px}#nhra:not([hidden]),#vel:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}#zvuk:not([hidden]){max-width:none}#zkus{grid-template-columns:repeat(4,1fr)}#vel{grid-auto-flow:row}#misto{flex-direction:row}#mdo{width:44%;max-height:100%}#kdo{top:58px;left:8px}#game.map #kdo{right:50%}#stat .in{padding:12px 16px 16px}.dva{grid-template-columns:1fr}#stat h1{font-size:34px}}
 #gate{z-index:50;background:var(--y);overflow:auto}#gate .in{max-width:480px;margin:auto;padding:26px 16px 32px}#gate h1{margin-bottom:12px}
 #gate input,#gate textarea{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:8px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit;font-size:17px;margin:4px 0 10px}#gate textarea{height:130px;font-size:14px;word-break:break-all}
@@ -939,17 +941,16 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
  <div id="gin"><p>Všichni hádají stejné místo ve stejnou chvíli. Po každém kole uvidíte tipy všech.</p>
   <label for="gname">Tvoje jméno</label><input type="text" id="gname" maxlength="14" autocomplete="off">
   <div class="bx"><strong>Mám kód místnosti</strong><div class="row"><input type="text" id="gcin" maxlength="9" placeholder="Kód" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Kód místnosti"><button id="gjoin">Připojit se</button></div></div>
-  <div class="bx"><strong>Založit novou</strong><p class="note">Hrát se bude podle nastavení z menu, půjde ještě změnit.</p><button class="go" id="gnew">Založit místnost</button></div>
+  <div class="bx"><strong>Založit novou</strong><p class="note">Oblast a druh obrázků se berou z menu, ostatní zvolíš před spuštěním.</p><button class="go" id="gnew">Založit místnost</button></div>
   <p id="gerr" role="alert"></p></div>
  <div id="groom" hidden><div id="gcode"></div><button id="gcopy">Kopírovat kód</button><p id="gst" role="status"></p><ul id="gpl"></ul><p id="gset" class="note"></p><div id="gvec"></div>
   <button id="grdy" hidden>Jsem připraven</button>
-  <div id="gown"><button class="go" id="ggo">Spustit hru</button><button id="gedit">Změnit nastavení</button></div></div>
+  <div id="gown"><button class="go" id="ggo">Spustit hru</button><button id="gedit">Změnit oblast</button></div></div>
  <button id="gleave">Do menu</button></div></section>
 <div id="banner" role="status" hidden></div>
 
 <section id="misto" class="scr" hidden><div id="mfo"><img id="mim" alt=""></div><div id="mdo"><div id="mbox"></div><div class="row"><button id="mpr" aria-label="Předchozí místo">‹</button><button id="mza">Zavřít</button><button id="mda" aria-label="Další místo">›</button></div></div></section>
-<section id="nast" class="scr obr" hidden><div class="in"><h1>Nastavení</h1>
- <div id="zal" role="tablist"><button type="button" role="tab" data-z="nhra">Hra</button><button type="button" role="tab" data-z="zvuk">Zvuky</button><button type="button" role="tab" data-z="vel">Vzhled</button><button type="button" role="tab" data-z="npam">Paměť</button></div>
+<section id="nova" class="scr obr" hidden><div class="in"><h1>Nová hra</h1><p id="novp"></p>
  <div id="nhra" role="tabpanel" aria-label="Hra">
 <label id="movel" style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="move" checked style="width:22px;height:22px">Povolit pohyb po ulici</label>
   <fieldset><legend>Která místa</legend><div class="seg" id="s-zn"></div><p class="note" id="znote"></p></fieldset>
@@ -958,6 +959,9 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
   <fieldset><legend>Čas na kolo</legend><div class="seg" id="s-t"></div></fieldset>
   <fieldset><legend>Kolik bodů může ubrat čas</legend><div class="seg" id="s-v"></div><p class="note" id="vnote"></p></fieldset>
  </div>
+  <div class="row hotovo"><button type="button" id="novz">Zpět</button><button type="button" class="go" id="novs">Začít hru</button></div></div></section>
+<section id="nast" class="scr obr" hidden><div class="in"><h1>Nastavení</h1>
+ <div id="zal" role="tablist"><button type="button" role="tab" data-z="zvuk">Zvuky</button><button type="button" role="tab" data-z="vel">Vzhled</button><button type="button" role="tab" data-z="npam">Paměť</button></div>
  <div id="zvuk" role="tabpanel" aria-label="Zvuky" hidden>
    <p>Sada zvuků</p><div class="seg" id="s-zs"></div>
    <div id="zkus" role="group" aria-label="Vyzkoušet zvuky"></div>
@@ -1274,7 +1278,7 @@ function paint(){{const p=znIn(S.reg).length,ok=znOk(S.reg,S.n);S.zn=ok?znW:0;do
  document.querySelectorAll('#cz [data-k]').forEach(p=>{const on=+p.dataset.k===S.reg;p.classList.toggle('on',on);p.setAttribute('aria-pressed',on)});
  $('wname').textContent=S.reg<0?'Celé Česko':rname(S.reg).replace(/^o/,'O');$('whint').textContent=isC(S.reg)?popC(S.reg):S.reg<0?'Klepni na kraj, pak můžeš vybrat i okres a město s okolím.':S.reg===0?'Hraje se jen v Praze.':S.reg<100?'Hraje se v celém kraji. Klepnutím na okres hru zúžíš.':S.reg>=1000?'Hraje se jen tady. V malé oblasti se místa můžou po čase opakovat.':orOf[S.reg-100].length>1?'Hraje se v celém okrese. Klepnutím na město vybereš jen jeho okolí.':'Hraje se v celém okrese, menší část už nemá.';$('all').textContent=S.reg<0?'':isC(S.reg)?'Celé Česko':S.reg>=1000?'Celý okres':S.reg>=100?'Celý kraj':'Celé Česko';$('all').hidden=S.reg<0;
  $('vnote').textContent=S.v?`Rychlý tip si nechá skoro všechny body za vzdálenost, na konci limitu ztratíš ${S.v} %.`+(S.t?'':' Bez limitu se počítají 3 minuty.'):'Rozhoduje jen vzdálenost.';for(const n of['mode','zn','tip','n','t','v'])document.querySelectorAll(`[name=${n}]`).forEach(i=>i.checked=i.value==S[n]);
- fotekN();$('movel').hidden=S.mode!=='P';$('souhrn').textContent=[...popis(setOf()).split(' · ').slice(2),...(S.mode==='P'&&!S.move?['bez pohybu po ulici']:[])].join(' · ');$('keybox').hidden=S.mode!=='P';$('keyin').hidden=!!KLIC;if(!KLIC)$('key').value=S.key;$('move').checked=S.move;
+ fotekN();$('movel').hidden=S.mode!=='P';$('novp').textContent=popis(setOf()).split(' · ').slice(0,2).join(' · ');$('souhrn').textContent=[...popis(setOf()).split(' · ').slice(2),...(S.mode==='P'&&!S.move?['bez pohybu po ulici']:[])].join(' · ');$('keybox').hidden=S.mode!=='P';$('keyin').hidden=!!KLIC;if(!KLIC)$('key').value=S.key;$('move').checked=S.move;
  const b=store.get('best',{})[bkey()];$('best').textContent=b?`Tvůj rekord v tomhle nastavení: ${fmtP(b)} bodů`:'';store.set('set',KLIC?{...S,key:store.get('set',{}).key||''}:S)}
 const bkey=()=>[S.mode,S.reg,S.n,S.t].join('_')+(S.tip!=='B'?'_'+S.tip:'')+(S.v?'_v'+S.v:'')+(S.zn?'_z':'')+'_b2';
 const pick=e=>{const p=e.target.closest('[data-k]');if(!p)return;const k=+p.dataset.k;S.reg=k===S.reg?parent(k):k;paint()};
@@ -1301,8 +1305,8 @@ $('okm').oninput=opaint;$('okm').onchange=()=>{if(oc)ofit()};$('ozpet').onclick=
 $('zvid').onclick=()=>{const b=$('zvid');if(!b.dataset.s){b.dataset.s=1;b.textContent='Opravdu zapomenout?';setTimeout(()=>{delete b.dataset.s;paint()},2500);return}delete b.dataset.s;VD.length=0;VF.clear();vfS();vidS();paint()};
 $('zpetf').onclick=()=>{const b=$('zpetf');if(!b.dataset.s){b.dataset.s=1;b.textContent='Opravdu vrátit všechny?';setTimeout(()=>{delete b.dataset.s;paint()},2500);return}delete b.dataset.s;ZLE.clear();zleS();paint()};
 $('all').onclick=()=>{S.reg=parent(S.reg);paint()};
-for(const f of['set','nast'])$(f).addEventListener('change',e=>{const n=e.target.name;if(n==='tip')tipW=S.tip=e.target.value;else if(n==='zn')znW=S.zn=+e.target.value;else if(n==='mode')S[n]=e.target.value;else if(n==='n'||n==='t'||n==='v')S[n]=+e.target.value;else if(e.target.id==='key')S.key=e.target.value.trim();else if(e.target.id==='move')S.move=e.target.checked;else return;paint()});
-$('set').onsubmit=e=>{e.preventDefault();if(!KLIC)S.key=$('key').value.trim();if(S.mode==='P'&&!S.key){$('key').focus();return}start()};
+for(const f of['set','nast','nova'])$(f).addEventListener('change',e=>{const n=e.target.name;if(n==='tip')tipW=S.tip=e.target.value;else if(n==='zn')znW=S.zn=+e.target.value;else if(n==='mode')S[n]=e.target.value;else if(n==='n'||n==='t'||n==='v')S[n]=+e.target.value;else if(e.target.id==='key')S.key=e.target.value.trim();else if(e.target.id==='move')S.move=e.target.checked;else return;paint()});
+$('set').onsubmit=e=>{e.preventDefault();if(!KLIC)S.key=$('key').value.trim();if(S.mode==='P'&&!S.key){$('key').focus();return}nova(()=>start())};
 
 /* ---- mapy ---- */
 // Vlastní podklad: obce, řeky, silnice a pohoří jsou přímo v souboru. Od přiblížení 11 naskočí podrobná mapa Esri.
@@ -1491,17 +1495,21 @@ function statR(){const B=$('sbox'),V=ST.filter(v=>!sfil||v[3]),O=new Map();for(c
  const sm=el('button','Smazat statistiky');sm.onclick=()=>{if(!sm.dataset.s){sm.dataset.s=1;sm.textContent='Opravdu smazat?';setTimeout(()=>{delete sm.dataset.s;sm.textContent='Smazat statistiky'},2500);return}ST.length=0;store.set('stat',ST);statR()};
  const a=el('div'),b=el('div');a.append(T,sv,le,de);b.append(sg,W);if(po!=null)b.append(el('p',`Posledních 20 kol: ${Math.round(po)} %, celkem ${Math.round(u)} %.`));b.append(el('p','Úspěšnost je podíl bodů, které ti kolo dalo po odečtení nápověd, bez srážky za čas. V malé oblasti je bodování přísnější.','note'),al,zp,sm);B.replaceChildren(a,b);uk(ssel)}
 // obrazovky nad menu: nastavení, statistiky a kód výzvy; zavře je i tlačítko zpět v telefonu
-const OBR=['stat','nast','vyz'];
+const OBR=['stat','nast','vyz','nova'];
+let novGo=null;
+function nova(go){novGo=go;$('novs').textContent=R?'Spustit hru':'Začít hru';paint();otevri('nova')}
+$('novz').onclick=()=>statZav();
+$('novs').onclick=()=>{const go=novGo;if(R){statZav();go()}else go()};
 const otevri=i=>{$(i).hidden=false;$(i).scrollTop=0;if(!hist){arm();sback=true}};
 function zaloz(z){for(const b of $('zal').children){const a=b.dataset.z===z;b.setAttribute('aria-selected',a);$(b.dataset.z).hidden=!a}$('nast').scrollTop=0}
 $('zal').onclick=e=>{const b=e.target.closest('[data-z]');if(b)zaloz(b.dataset.z)};
-$('nab').onclick=()=>{zaloz('nhra');otevri('nast')};$('vyb').onclick=()=>{$('cerr').textContent='';otevri('vyz')};$('nho').onclick=$('vyo').onclick=()=>statZav();$('code').onkeydown=e=>{if(e.key==='Enter')$('join').click()};
+$('nab').onclick=()=>{zaloz('zvuk');otevri('nast')};$('vyb').onclick=()=>{$('cerr').textContent='';otevri('vyz')};$('nho').onclick=$('vyo').onclick=()=>statZav();$('code').onkeydown=e=>{if(e.key==='Enter')$('join').click()};
 function statZav(){for(const i of OBR)$(i).hidden=true;if(sback){sback=false;hist=false;try{history.back()}catch{}}}
 $('stb').onclick=()=>{ssel=null;statR();otevri('stat')};
 /* ---- průběh hry ---- */
 let G=null,tick,hist=false;
 const arm=()=>{try{history.pushState({kvc:1},'');hist=true}catch{}};
-addEventListener('popstate',()=>{if(!hist)return;hist=false;const o=OBR.find(i=>!$(i).hidden);if(o){sback=false;$(o).hidden=true;if(R?.edit)arm();return}if(!$('misto').hidden){mzav();arm();return}if(!$('okruh').hidden){oback=false;$('okruh').hidden=true;if(R?.edit)arm();return}if(!$('hints').hidden){$('hints').hidden=true;arm()}else if($('panel').classList.contains('up')&&$('res').hidden){$('panel').classList.remove('up');arm()}else if(R?.edit){R.edit=false;screen('grp');lobby();arm()}else menu()});
+addEventListener('popstate',()=>{if(!hist)return;hist=false;const o=OBR.find(i=>!$(i).hidden);if(o){const z=sback;sback=false;$(o).hidden=true;if(R||!z&&G)arm();return}if(!$('misto').hidden){mzav();arm();return}if(!$('okruh').hidden){oback=false;$('okruh').hidden=true;if(R?.edit)arm();return}if(!$('hints').hidden){$('hints').hidden=true;arm()}else if($('panel').classList.contains('up')&&$('res').hidden){$('panel').classList.remove('up');arm()}else if(R?.edit){R.edit=false;screen('grp');lobby();arm()}else menu()});
 const get=(g,i)=>{if(g.grp)return byCode(g.code);const used=g.locs.filter(Boolean),f=g.fixed?.[i];if(!f)return S.mode==='P'?panoRandom(S.reg,used):photoRandom(S.reg,used);return S.mode==='P'?loadPano().then(()=>({k:'P',...f})):photoById(f)};
 const fetchR=(g,i)=>g.q[i]??=get(g,i).then(l=>g.locs[i]=l);
 function start(fixed){for(const i of OBR)$(i).hidden=true;sback=false;$('menu').hidden=true;$('res').hidden=true;$('game').hidden=false;initMaps();if(!hist)arm();G={i:0,locs:[],q:[],rounds:[],fixed,sum:0};bdi();play()}
@@ -1574,7 +1582,7 @@ const place=l=>{const o=okresOf(l.lat,l.lon),k=krajOf(l.lat,l.lon);return o>0?`$
 const karta=B=>anim(B,[{opacity:.2,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:260});
 function result(){const r=G.rounds.at(-1),l=r.l,B=$('rbox');$('res').hidden=false;
  B.replaceChildren(...head(resD(r),fmtP(r.p)+' b.',r.p/5000));
- const p=el('p');p.append(el('strong',place(l)),l.shots?' · '+l.shots[0].title+' · ':' · ',link(mapy(l),'Otevřít na Mapy.com'));B.append(p);
+ const p=el('p');p.append(el('strong',obecU(l.lat,l.lon)+' · '+place(l)),l.shots?' · '+l.shots[0].title+' · ':' · ',link(mapy(l),'Otevřít na Mapy.com'));B.append(p);
  if(r.o!=null&&r.km)B.append(el('p',`Tvůj tip: ${uN(r.o)}`));
  B.append(rozpis(r,S,true));
  if(l.shots){const s=l.shots[G.s]||l.shots[0],c=el('p',null,'note');c.append(`Foto: ${s.by||'neznámý autor'}, ${s.lic}, `,link(s.page,'Wikimedia Commons'));B.append(c)}
@@ -1601,7 +1609,7 @@ function final(){const B=$('rbox'),max=S.n*5000,all=store.get('best',{}),k=bkey(
  B.append(el('p','Pošli kód někomu dalšímu a zahraje si stejná místa:'));
  const w=el('div',null,'row'),f=el('input'),c=el('button','Kopírovat');f.type='text';f.readOnly=true;f.value=enc();f.setAttribute('aria-label','Kód výzvy');f.onclick=()=>f.select();
  c.onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(f.value)}catch{f.select();ok=document.execCommand('copy')}c.textContent=ok?'Zkopírováno':'Označeno'};w.append(f,c);B.append(w);
- const a=el('button','Hrát znovu','go'),m=el('button','Do menu');a.onclick=()=>start();m.onclick=menu;m.style.cssText='width:100%;margin-top:8px';B.append(a,m);B.scrollTop=0;lines(G.rounds);karta(B);efMapy(true);konecE(G.sum/max,rec&&old>0)}
+ const a=el('button','Hrát znovu','go'),m=el('button','Do menu');a.onclick=()=>nova(()=>start());m.onclick=menu;m.style.cssText='width:100%;margin-top:8px';B.append(a,m);B.scrollTop=0;lines(G.rounds);karta(B);efMapy(true);konecE(G.sum/max,rec&&old>0)}
 const konecE=(f,vyhra)=>{anim($('rbox').querySelector('.bar i'),[{transform:'scaleX(0)'},{transform:'none'}],{duration:700});zvuk(vyhra||f>=.7?'konec2':f>=.3?'konec1':'konec0');if(vyhra||f>=.7)setTimeout(znacky,350)};
 
 /* ================= Hra ve skupině =================
@@ -1776,7 +1784,7 @@ const vyh=n=>n===1?'1 výhra':n>1&&n<5?n+' výhry':n+' výher';
 function tabV(B,ev){if(!ev?.g)return;const d=el('div',null,'vec');d.append(el('h3','Dnešní večer'),el('p',ev.g===1?'Po první hře':`Po ${ev.g} hrách`,'note'));const o=el('ol',null,'rank');ev.e.forEach((x,i)=>{const li=el('li');li.append(el('span',i+1+'.'),el('span',x.n+(x.g<ev.g?` (${x.g}×)`:'')),el('b',vyh(x.w)),el('span',fmtP(x.p)));o.append(li)});d.append(o);B.append(d)}
 function groupRes(s){clearInterval(tick);clearInterval(R.cd);const show=l=>{if(!R||R.shown!==s.gid+s.k||R.st.ph!=='res')return;if(!SNAP.has(sk(l))&&G&&!$('game').hidden)snapPano(l);G=null;R.g.locs[s.r]=l;screen('res');const B=$('rbox'),me=s.res[pid]||resOf(null,s.set);R.g.rounds[s.r]={...me,l,vs:s.ps.map((p,i)=>({n:p.name+(p.id===pid?' (ty)':''),i,d:resD(s.res[p.id]),p:s.res[p.id].p}))};
   B.replaceChildren(...head(resD(me),fmtP(me.p)+' b.',me.p/5000));
-  const p=el('p');p.append(el('strong',place(l)),l.shots?' · '+l.shots[0].title+' · ':' · ',link(mapy(l),'Otevřít na Mapy.com'));B.append(p);
+  const p=el('p');p.append(el('strong',obecU(l.lat,l.lon)+' · '+place(l)),l.shots?' · '+l.shots[0].title+' · ':' · ',link(mapy(l),'Otevřít na Mapy.com'));B.append(p);
   tableR(B,s);
   if(l.shots){const f=l.shots[0],c=el('p',null,'note');c.append(`Foto: ${f.by||'neznámý autor'}, ${f.lic}, `,link(f.page,'Wikimedia Commons'));B.append(c)}
   const w=el('div');w.id='gbar';B.append(w);groupBar(R.st);B.scrollTop=0;
@@ -1812,7 +1820,7 @@ $('gnew').onclick=()=>{if(!needName())return;roomOpen(Array.from(crypto.getRando
 $('gjoin').onclick=()=>{if(!needName())return;const c=$('gcin').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6||[...c].some(x=>!ABC.includes(x))){$('gerr').textContent='Kód má 6 znaků, zkontroluj ho.';return}roomOpen(c,false)};
 $('gcin').onkeydown=e=>{if(e.key==='Enter')$('gjoin').click()};
 $('gcopy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(R.code)}catch{const r=document.createRange();r.selectNodeContents($('gcode'));getSelection().removeAllRanges();getSelection().addRange(r);ok=document.execCommand('copy')}$('gcopy').textContent=ok?'Zkopírováno':'Označeno';setTimeout(()=>$('gcopy').textContent='Kopírovat kód',2000)};
-$('ggo').onclick=()=>hostStart();
+$('ggo').onclick=()=>nova(()=>hostStart());
 $('gedit').onclick=()=>{R.edit=true;screen('menu');paint();lobby()};
 $('gleave').onclick=()=>menu();$('force').onclick=()=>closeRound();
 
